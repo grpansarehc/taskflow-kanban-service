@@ -20,11 +20,10 @@ public class FeignClientInterceptor implements RequestInterceptor {
             // Forward Authorization header
             String authHeader = request.getHeader("Authorization");
             if (authHeader != null && !authHeader.isEmpty()) {
-                System.out.println("FeignClientInterceptor: Forwarding Authorization header: "
-                        + authHeader.substring(0, Math.min(authHeader.length(), 20)) + "...");
+                // Log removed for security
                 template.header("Authorization", authHeader);
             } else {
-                System.out.println("FeignClientInterceptor: Authorization header NOT FOUND in RequestContext");
+                // Log removed for security
             }
 
             // Forward X-User-Id header (optional, for additional context)
